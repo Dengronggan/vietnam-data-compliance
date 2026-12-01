@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>越南数据保护合规全景图 · Bản đồ Tuân thủ Bảo vệ Dữ liệu Việt Nam</title>
+<style>
+  :root {
+    --red: #dc2626; --red-bg: rgba(220,38,38,.10);
+    --orange: #ea580c; --orange-bg: rgba(234,88,12,.10);
+    --amber: #ca8a04; --amber-bg: rgba(202,138,4,.10);
+    --green: #16a34a; --green-bg: rgba(22,163,74,.12);
+  }
+  * { box-sizing: border-box; }
+  .wrap { padding: 28px 8px 40px; max-width: 960px; }
+
+  .head { margin-bottom: 22px; }
+  .head h1 { font-size: 24px; font-weight: 700; margin: 0 0 4px; color: var(--foreground); line-height: 1.3; }
+  .head .sub { font-size: 14px; color: var(--muted-foreground); line-height: 1.6; }
+  .head .laws { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .pill {
+    border: 1px solid var(--border); background: var(--card);
+    border-radius: 8px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5;
+    color: var(--foreground);
+  }
+  .pill b { display: block; font-size: 13px; }
+  .pill .vi { color: var(--muted-foreground); font-size: 11.5px; }
+  .pill .date { color: var(--accent); font-weight: 600; }
+
+  .section { margin-top: 26px; }
+  .section > h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted-foreground); margin: 0 0 10px; font-weight: 700;
+  }
+
+  /* 顶格罚则横幅 */
+  .redlines { display: flex; flex-direction: column; gap: 8px; }
+  .redline {
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    border: 1px solid var(--red); background: var(--red-bg);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .redline .tag { color: var(--red); font-weight: 800; font-size: 13px; white-space: nowrap; }
+  .redline .zh { font-weight: 700; color: var(--foreground); font-size: 14px; }
+  .redline .vi { color: var(--muted-foreground); font-size: 12.5px; }
+
+  /* 模块网格 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .card {
+    border: 1px solid var(--border); background: var(--card);
+    border-radius: 12px; padding: 14px; position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .card.l3::before { background: var(--red); }
+  .card.l2::before { background: var(--orange); }
+  .card.l1::before { background: var(--amber); }
+  .card .mod-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .card .mod-name { font-size: 15px; font-weight: 700; color: var(--foreground); line-height: 1.35; }
+  .card .mod-vi { font-size: 11.5px; color: var(--muted-foreground); margin-top: 2px; }
+  .badge { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .badge.red { color: var(--red); background: var(--red-bg); }
+  .badge.orange { color: var(--orange); background: var(--orange-bg); }
+  .badge.amber { color: var(--amber); background: var(--amber-bg); }
+  .card ul { margin: 0; padding: 0; list-style: none; }
+  .card li { font-size: 12.5px; color: var(--foreground); line-height: 1.55; padding: 3px 0 3px 16px; position: relative; }
+  .card li::before { content: "›"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .card .law { font-size: 11px; color: var(--muted-foreground); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .card .penalty { font-size: 12px; font-weight: 700; margin-top: 6px; }
+  .card .penalty.red { color: var(--red); }
+  .card .penalty.orange { color: var(--orange); }
+  .card .penalty.amber { color: var(--amber); }
+
+  /* 时限表 */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted-foreground); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  td b { color: var(--foreground); }
+  td .vi { color: var(--muted-foreground); font-size: 11px; }
+  td .hl { color: var(--accent); font-weight: 700; }
+
+  /* 路线图 */
+  .roadmap { display: flex; flex-wrap: wrap; gap: 10px; }
+  .step { flex: 1 1 180px; border: 1px solid var(--border); background: var(--card); border-radius: 10px; padding: 12px; }
+  .step .t { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .step .d { font-size: 12px; color: var(--foreground); line-height: 1.55; }
+  .step .vi { font-size: 11px; color: var(--muted-foreground); }
+
+  .foot { margin-top: 22px; font-size: 11px; color: var(--muted-foreground); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>越南数据保护合规全景图</h1>
+    <div class="sub">Bản đồ Tuân thủ Bảo vệ Dữ liệu Việt Nam · 中越对照 · 2026 生效</div>
+    <div class="laws">
+      <div class="pill">
+        <b>个人数据保护法</b>
+        <div class="vi">Luật 91/2025/QH15</div>
+        <div class="date">生效 01/01/2026</div>
+      </div>
+      <div class="pill">
+        <b>网络安全法</b>
+        <div class="vi">Luật An ninh mạng 116/2025/QH15</div>
+        <div class="date">生效 01/07/2026</div>
+      </div>
+      <div class="pill">
+        <b>数据法</b>
+        <div class="vi">Luật Dữ liệu 60/2024/QH15</div>
+        <div class="date">核心/重要数据出境</div>
+      </div>
+      <div class="pill">
+        <b>配套细则</b>
+        <div class="vi">NĐ 356/2025（细则）· NĐ 330/2026（罚则）</div>
+        <div class="date">罚则 19/08/2026 生效</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>顶格罚则 · 三条红线 / Mức phạt tối đa</h2>
+    <div class="redlines">
+      <div class="redline">
+        <span class="tag">🔴 买卖数据</span>
+        <span class="zh">最高 10 倍违法所得 + 30 亿越盾</span>
+        <span class="vi">10 lần khoản thu · 3 tỷ đồng</span>
+      </div>
+      <div class="redline">
+        <span class="tag">🔴 跨境传输致泄露</span>
+        <span class="zh">最高 5% 越南营收（无上限）</span>
+        <span class="vi">5% doanh thu tại Việt Nam</span>
+      </div>
+      <div class="redline">
+        <span class="tag">🟠 其他违规顶格</span>
+        <span class="zh">30 亿越盾 ≈ ¥78 万</span>
+        <span class="vi">3 tỷ đồng</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>七大合规模块 / 7 Nghĩa vụ tuân thủ</h2>
+    <div class="grid">
+
+      <div class="card l3">
+        <div class="mod-head">
+          <div><div class="mod-name">跨境传输</div><div class="mod-vi">Chuyển dữ liệu xuyên biên giới</div></div>
+          <span class="badge red">最高危</span>
+        </div>
+        <ul>
+          <li>发母公司、用境外 SaaS/云 = 跨境，无「同集团」豁免</li>
+          <li>60 天内提交 TIA 档案（自首次传输起算）</li>
+          <li>人事数据仅限「跨境人事管理」目的可豁免</li>
+          <li>每 6 个月更新</li>
+        </ul>
+        <div class="law">依据 Điều 20 Luật 91/2025 · Điều 17 NĐ 356</div>
+        <div class="penalty red">罚则：程序 3,000万–5,000万 · 致泄露 1%–5% 营收</div>
+      </div>
+
+      <div class="card l3">
+        <div class="mod-head">
+          <div><div class="mod-name">同意管理</div><div class="mod-vi">Quản trị sự đồng ý</div></div>
+          <span class="badge red">高频易犯</span>
+        </div>
+        <ul>
+          <li>逐目的同意 · 禁止默认勾选 · 禁止捆绑</li>
+          <li>沉默 / 不回应 ≠ 同意</li>
+          <li>存同意日志（谁 / 何时 / 内容 / 版本）</li>
+          <li>敏感数据须单独通知</li>
+        </ul>
+        <div class="law">依据 Điều 9·10·11 Luật 91/2025 · Điều 6 NĐ 356</div>
+        <div class="penalty red">罚则：3,000万–7,000万 / 项</div>
+      </div>
+
+      <div class="card l2">
+        <div class="mod-head">
+          <div><div class="mod-name">影响评估 DPIA</div><div class="mod-vi">Đánh giá tác động xử lý</div></div>
+          <span class="badge orange">普遍义务</span>
+        </div>
+        <ul>
+          <li>所有处理个人数据的控制者均须建档（非高风险才做）</li>
+          <li>60 天内提交正本给公安部网安局</li>
+          <li>每 6 个月更新 + 3 种立即更新情形</li>
+        </ul>
+        <div class="law">依据 Điều 21·22 Luật 91/2025</div>
+        <div class="penalty orange">罚则：2,000万–1亿</div>
+      </div>
+
+      <div class="card l2">
+        <div class="mod-head">
+          <div><div class="mod-name">数据主体权利 DSR</div><div class="mod-vi">Quyền chủ thể dữ liệu</div></div>
+          <span class="badge orange">运营义务</span>
+        </div>
+        <ul>
+          <li>8 项权利：知情 / 同意撤回 / 查阅 / 修改 / 提供 / 删除 / 限制 / 投诉</li>
+          <li>回应 2 工作日 · 撤回 15/20 天 · 删除 20/30 天</li>
+          <li>删除权：6 种必删 + 3 种可拒（法定留存等）</li>
+        </ul>
+        <div class="law">依据 Điều 4·10·14 Luật 91/2025 · Điều 5 NĐ 356</div>
+        <div class="penalty orange">罚则：1,000万–4,000万 / 项</div>
+      </div>
+
+      <div class="card l1">
+        <div class="mod-head">
+          <div><div class="mod-name">DPO 配置</div><div class="mod-vi">Nhân sự bảo vệ dữ liệu</div></div>
+          <span class="badge amber">资质门槛</span>
+        </div>
+        <ul>
+          <li>内部：大专 + 相关领域 ≥2 年 + 受训</li>
+          <li>外包个人：大专 + ≥3 年 + 深度受训</li>
+          <li>外包组织：≥3 名达标人员</li>
+        </ul>
+        <div class="law">依据 Điều 33 Luật 91/2025 · Điều 13·15·16 NĐ 356</div>
+        <div class="penalty amber">罚则：1,000万–3,000万</div>
+      </div>
+
+      <div class="card l1">
+        <div class="mod-head">
+          <div><div class="mod-name">违规通知</div><div class="mod-vi">Thông báo vi phạm</div></div>
+          <span class="badge amber">事件响应</span>
+        </div>
+        <ul>
+          <li>发现可危害国防 / 安全 / 生命健康的违规 → 72 小时内通知</li>
+          <li>数据处理者须即时通知控制者</li>
+        </ul>
+        <div class="law">依据 Điều 23 Luật 91/2025</div>
+        <div class="penalty amber">违规叠加罚则</div>
+      </div>
+
+      <div class="card l1">
+        <div class="mod-head">
+          <div><div class="mod-name">数据本地化</div><div class="mod-vi">Lưu trữ dữ liệu trong nước</div></div>
+          <span class="badge amber">特定行业</span>
+        </div>
+        <ul>
+          <li>仅特定行业外国服务商 + 触发机制（非自动）</li>
+          <li>本地化 ≠ 禁止出境（留境内副本 + 出境走评估）</li>
+          <li>核心/重要数据不得出境（数据法单独规制）</li>
+        </ul>
+        <div class="law">依据 Luật An ninh mạng · NĐ 53/2022 · Luật Dữ liệu 60/2024</div>
+        <div class="penalty amber">提醒→整改→处罚→停止服务</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>时限速查 · Thời hạn chính</h2>
+    <table>
+      <tr><th>事项 / Nghĩa vụ</th><th>时限 / Thời hạn</th></tr>
+      <tr><td>DPIA / TIA 建档提交 <span class="vi">Nộp hồ sơ ĐGTĐ</span></td><td><b class="hl">60 天</b>（自首日处理 / 首次传输）</td></tr>
+      <tr><td>档案定期更新 <span class="vi">Cập nhật định kỳ</span></td><td><b>每 6 个月</b> + 立即更新（3 情形）</td></tr>
+      <tr><td>违规通知 <span class="vi">Thông báo vi phạm</span></td><td><b class="hl">72 小时</b></td></tr>
+      <tr><td>DSR 回应 <span class="vi">Phản hồi yêu cầu</span></td><td><b>2 工作日</b></td></tr>
+      <tr><td>撤回同意执行 <span class="vi">Rút lại đồng ý</span></td><td><b>15 天</b>（需第三方 20 天）</td></tr>
+      <tr><td>删除数据执行 <span class="vi">Xóa dữ liệu</span></td><td><b>20 天</b>（需第三方 30 天）</td></tr>
+      <tr><td>延期（最多一次）<span class="vi">Gia hạn</span></td><td>≤ 15 / 20 天，须书面说明理由</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>落地路线图 · Lộ trình triển khai</h2>
+    <div class="roadmap">
+      <div class="step">
+        <div class="t">① 本周 <span class="vi">Tuần này</span></div>
+        <div class="d">数据地图 + 跨境定性（FDI 命门）</div>
+      </div>
+      <div class="step">
+        <div class="t">② 本月 <span class="vi">Tháng này</span></div>
+        <div class="d">DPIA/TIA 建档 + 60 天提交 · 重做同意 form</div>
+      </div>
+      <div class="step">
+        <div class="t">③ 本季 <span class="vi">Quý này</span></div>
+        <div class="d">配 DPO · 建 DSR 流程 · 72h 响应</div>
+      </div>
+      <div class="step">
+        <div class="t">④ 持续 <span class="vi">Duy trì</span></div>
+        <div class="d">6 个月更新 · 本地化预案维护</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    本图基于 Luật 91/2025/QH15、Nghị định 356/2025/NĐ-CP、Nghị định 330/2026/NĐ-CP 等官方文本整理，为合规速查工具，不构成正式法律意见。
+    <br>Sơ đồ tham khảo tuân thủ, không thay thế tư vấn pháp lý chính thức.
+  </div>
+
+</div>
+</body>
+</html>
